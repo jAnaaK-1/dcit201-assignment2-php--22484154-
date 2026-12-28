@@ -135,3 +135,57 @@ Total fees: GHS 10.50
 
 Invalid mobile money number
 Rejected: Phone number must be 10 digits starting with 0.
+
+###### Q4 - Abstraction
+
+The exported files are saved in the output folder.
+
+Why export() is final but formatHeader() and formatRow() are abstract
+
+export() defines the steps of a report: header, then rows, then footer. These
+steps are the same for every format, so it is final to stop a subclass from
+changing their order or leaving one out.
+
+formatHeader() and formatRow() depend on the format, so ReportExporter
+cannot write them itself. Declaring them abstract forces every subclass to
+provide its own version.
+
+Roles of the interface, abstract class and trait
+
+- Interface (Exportable): a contract. It says what an exporter can do
+  (export() and getFileExtension()) but not how. saveReport() depends only
+  on this, so it works with any exporter.
+- Abstract class (ReportExporter): a partly built exporter. It holds the
+  shared data (title and date) and the shared steps, and leaves the formatting to
+  its subclasses. It cannot be instantiated.
+- Trait (Timestampable): a reusable piece of code. It adds stamp() to any
+  class that uses it, without inheritance, so an unrelated class could use it too.
+
+
+Code Output:
+
+Student ID,Name,Score
+10912345,Ama Mensah,85
+10923456,Kofi Boateng,72
+10934567,Esi Owusu,64
+Total records: 3. Generated on 2026-12-28
+
+Saved to output/lab_scores.csv
+
+Lab Scores
+
+| Student ID | Name | Score |
+| --- | --- | --- |
+| 10912345 | Ama Mensah | 85 |
+| 10923456 | Kofi Boateng | 72 |
+| 10934567 | Esi Owusu | 64 |
+
+Total records: 3. Generated on 2026-12-28
+
+Saved to output/lab_scores.md
+
+Error: Cannot instantiate abstract class ReportExporter
+
+
+###### AI USAGE
+I turned to AI for guidance when i encountered some peculiar errors in the code i wrote.
