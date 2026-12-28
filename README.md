@@ -47,7 +47,6 @@ Reading scores: Cannot access private property StudentRecord::$scores
 
 
 ##### Q2 - Inheritance
-# Question 2: Inheritance (Campus Shop Products)
 
 $name is protected in Product, so it can be used inside Product and in
 every class that inherits from it. SmartPhone extends ElectronicItem, which
@@ -57,7 +56,7 @@ extends Product, so SmartPhone can use $this->name.
 cannot access it directly. To get the SKU, `SmartPhone` calls the inherited
 public method `$this->getSku()`.
 
-## Trying to override `getSku()` in `FoodItem`
+Trying to override `getSku()` in `FoodItem`
 
 I added this method to `FoodItem`:
 
@@ -96,3 +95,43 @@ Is a SmartPhone a Product?
 instanceof Product: yes
 Parent of SmartPhone: ElectronicItem
 Parent of ElectronicItem: Product
+
+##### Q3 - Polymorphism
+
+How checkout() gives different results without changing
+
+checkout() accepts any object that implements the PaymentMethod interface.
+The interface guarantees that the object has getName() and getFee(), so
+checkout() can call them without knowing which class it has been given.
+
+Each class writes these two methods in its own way. When checkout() calls
+$method->getFee($amount), PHP runs the version that belongs to that object:
+mobile money charges 1%, card charges 2.5%, cash charges nothing and bank
+transfer charges GHS 3.50. The call is the same, but the behaviour is different.
+This is polymorphism.
+
+Supporting a gift voucher
+What I would need to add:
+- A new class, GiftVoucher, that implements PaymentMethod and has its own
+  getName() and getFee().
+- In index.php, a require_once line for the new file and a GiftVoucher
+  object in the array of payment methods.
+
+What I would not need to change:
+- checkout()
+- The PaymentMethod interface
+- The existing classes: MobileMoney, CardPayment, CashPayment and
+  BankTransfer
+
+
+Code Output:
+
+Amount: GHS 200.00 | Method: MTN Mobile Money (0241234567) | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending 1234 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+
+Total fees: GHS 10.50
+
+Invalid mobile money number
+Rejected: Phone number must be 10 digits starting with 0.
